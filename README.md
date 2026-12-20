@@ -1,34 +1,35 @@
-# Keep Green &mdash; Houseplant Management Ecosystem 🌿
+# KeepGreen — Houseplant Management & Label Collection Ecosystem 🌿
 
-**Keep Green** is a full-scale, value-driven software product designed to streamline and optimize indoor plant cultivation, environmental tracking, and resource management. The ecosystem is built from scratch utilizing modern enterprise patterns and containerized cloud environments.
+**KeepGreen** is a full-scale software product designed to digitize plant labels via photo capture, manage indoor plant collections, and track care routines. The ecosystem is built from scratch utilizing modern enterprise patterns and containerized self-hosted infrastructure.
 
 🌐 **Live Demo:** [https://keepgreen.ecollow.com](https://keepgreen.ecollow.com)  
-🔒 *Note: The core source code of this repository is kept private for commercial and intellectual property protection. This repository serves as an architectural blueprint and public technical overview.*
+📐 **Engineering Showcase:** [keepgreen-engineering-showcase](https://github.com/ecollow/keepgreen-engineering-showcase) (sanitized N+1 query case study & edge-security templates)  
+🔒 *Note: The core source code of this project is kept private for commercial and intellectual property protection. This repository serves as an architectural blueprint and public technical overview.*
 
 ---
 
 ## 🏗️ Architectural Blueprint & Patterns
 
-The application is engineered with a strong emphasis on testability, maintainability, and strict separation of concerns, utilizing the following paradigms:
+The application is engineered with a strong emphasis on testability, maintainability, and strict separation of concerns:
 
-* **Clean Architecture:** Divided into decoupled layers (Domain, Application, Infrastructure, and Presentation/UI) ensuring that core business logic remains independent of databases, frameworks, or external tools.
-* **Domain-Driven Design (DDD):** Business rules are encapsulated within rich domain entities, aggregates, and value objects, maintaining a robust domain model.
-* **CQRS (Command Query Responsibility Segregation):** Separates read operations from write operations via explicit commands and queries, maximizing throughput, scalability, and clarity.
-* **Result Pattern:** Business failures, validation issues, and operational bottlenecks are handled explicitly using a strict functional `Result` flow rather than relying on heavy and unpredictable `try-catch` exception throwing.
+- **Clean Architecture:** Decoupled layers (Domain, Application, Infrastructure, and Presentation/UI) ensuring core business logic remains independent of databases, frameworks, and external tools.
+- **Domain-Driven Design (DDD):** Business rules are encapsulated within rich domain entities, aggregates, and value objects.
+- **CQRS (Command Query Responsibility Segregation):** Separates read and write operations via explicit commands and queries for clarity, maintainability, and predictable performance.
+- **Result Pattern:** Business failures and validation issues are handled explicitly using a functional `Result` flow rather than heavy exception throwing.
 
 ---
 
 ## 🛠️ Technology Stack
 
-* **Backend Core:** C# / .NET 8 & .NET 9, ASP.NET Core Web API
-* **Database & ORM:** PostgreSQL / Entity Framework Core (highly optimized relational queries, indexing, and data migrations)
-* **Frontend UI:** Blazor (Rich reactive interfaces designed for both seamless desktop and mobile interactions)
-* **DevOps & Hosting:** Full Docker containerization, automated multi-container deployment, running securely in an isolated environment
+- **Backend Core:** C# / .NET 10 (with dedicated legacy `net8.0` migration harness), ASP.NET Core Web API
+- **Database & ORM:** SQLite / Entity Framework Core (batched queries, N+1 regression protection, SQLite command-count verification)
+- **Frontend UI:** Blazor (responsive interfaces for desktop and mobile browsers, localized in NL, EN, and FR)
+- **DevOps & Edge Security:** Docker containerization, Nginx reverse proxy, Cloudflare Proxy (origin isolation, WAF, hardened CSP/HSTS)
 
 ---
 
-## 📈 System Features Under Active Development
+## 📈 Core Capabilities & Active Development
 
-* **Automated Telemetry:** Real-time data processing from environmental sensors.
-* **Smart Notification Pipelines:** Intelligent triggers and alerts based on historical plant health patterns.
-* **Localization Ecosystem:** Full multi-language translation architecture natively built-in.
+- **Plant Label Collection:** Photo-based digitization of physical plant labels paired with care profiles and history.
+- **Care Task Reminders:** Automated scheduling and notification pipelines based on plant care requirements.
+- **Localization Ecosystem:** Multi-language architecture (NL / EN / FR) natively built in.
